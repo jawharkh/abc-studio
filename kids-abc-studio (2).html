@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Studio Alphabet &amp; Chiffres</title>
+<style>
+  :root {
+    --bg: #FFF9F0;
+    --bg-alt: #FFFFFF;
+    --ink: #2B2140;
+    --ink-soft: #675C7E;
+    --accent: #FF6B5B;
+    --accent-ink: #FFFFFF;
+    --accent-2: #2FB8A8;
+    --accent-3: #FFC93C;
+    --border: #E9E1D4;
+    --ok: #2FB8A8;
+    --warn: #FF6B5B;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1B1726;
+      --bg-alt: #241F33;
+      --ink: #F3EEFB;
+      --ink-soft: #B6ACC9;
+      --accent: #FF8779;
+      --accent-ink: #1B1726;
+      --accent-2: #4FD6C6;
+      --accent-3: #FFD766;
+      --border: #3A3350;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1B1726;
+    --bg-alt: #241F33;
+    --ink: #F3EEFB;
+    --ink-soft: #B6ACC9;
+    --accent: #FF8779;
+    --accent-ink: #1B1726;
+    --accent-2: #4FD6C6;
+    --accent-3: #FFD766;
+    --border: #3A3350;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Poppins", "Segoe UI", system-ui, sans-serif;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 32px;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; }
+
+  header.hero {
+    background: linear-gradient(135deg, var(--accent), var(--accent-3));
+    color: #2B2140;
+    border-radius: 28px;
+    padding: 36px clamp(20px, 5vw, 44px);
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  header.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 85% 15%, rgba(255,255,255,0.35), transparent 40%),
+      radial-gradient(circle at 10% 90%, rgba(255,255,255,0.25), transparent 35%);
+    pointer-events: none;
+  }
+  .eyebrow {
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 700;
+    opacity: 0.75;
+  }
+  h1 {
+    font-family: "Baloo 2", "Poppins", sans-serif;
+    font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+    margin: 0.3em 0 0.2em;
+    text-wrap: balance;
+  }
+  header.hero p { max-width: 60ch; margin: 0; font-size: 1.02rem; }
+
+  .panel {
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 20px clamp(16px, 4vw, 28px);
+    margin-bottom: 20px;
+  }
+  .panel h2 {
+    font-family: "Baloo 2", sans-serif;
+    font-size: 1.2rem;
+    margin: 0 0 10px;
+  }
+  .panel p, .panel li { color: var(--ink-soft); font-size: 0.95rem; }
+  .panel ol, .panel ul { margin: 8px 0; padding-left: 1.3em; }
+  .panel code {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1px 6px;
+    font-size: 0.88em;
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin: 14px 0 6px;
+  }
+  button {
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.92rem;
+    border: none;
+    border-radius: 999px;
+    padding: 11px 20px;
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+  }
+  button:active { transform: scale(0.97); }
+  button:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 2px; }
+  button.primary { background: var(--accent); color: var(--accent-ink); }
+  button.primary:hover { box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--accent) 70%, transparent); }
+  button.secondary { background: transparent; color: var(--ink); border: 1.5px solid var(--border); }
+  button.secondary:hover { border-color: var(--accent-2); }
+  button.ghost { background: var(--bg); color: var(--ink-soft); border: 1px solid var(--border); font-weight: 600; padding: 8px 14px; font-size: 0.85rem; }
+  button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  select {
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 8px 10px;
+  }
+
+  .status-line {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    min-height: 1.4em;
+  }
+
+  .episodes { display: flex; flex-direction: column; gap: 16px; }
+  .ep-card {
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 18px clamp(14px, 4vw, 24px);
+    display: grid;
+    gap: 12px;
+  }
+  .ep-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .ep-num {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--accent-2);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Baloo 2", sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+  .ep-title-wrap { min-width: 0; flex: 1; }
+  .ep-title { font-family: "Baloo 2", sans-serif; font-size: 1.1rem; margin: 0 0 2px; }
+  .ep-sub { font-size: 0.85rem; color: var(--ink-soft); margin: 0; }
+  .ep-badge {
+    flex: none;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+  .ep-badge[data-state="done"] { background: color-mix(in srgb, var(--ok) 18%, var(--bg-alt)); color: var(--ok); border-color: transparent; }
+  .ep-badge[data-state="working"] { background: color-mix(in srgb, var(--accent-3) 25%, var(--bg-alt)); color: #8a6400; border-color: transparent; }
+  .ep-badge[data-state="error"] { background: color-mix(in srgb, var(--warn) 18%, var(--bg-alt)); color: var(--warn); border-color: transparent; }
+
+  textarea.prompt {
+    width: 100%;
+    min-height: 92px;
+    resize: vertical;
+    font-family: "SFMono-Regular", ui-monospace, Menlo, monospace;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  textarea.prompt:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 1px; }
+
+  .ep-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+  .result { display: none; }
+  .result.show { display: block; }
+  .result video {
+    width: 100%;
+    max-width: 360px;
+    border-radius: 14px;
+    background: #000;
+    display: block;
+    margin-top: 4px;
+  }
+  .result .dl-row { margin-top: 8px; display: flex; gap: 8px; flex-wrap: wrap; }
+
+  footer {
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 0.8rem;
+    margin-top: 28px;
+    padding-bottom: 12px;
+  }
+
+  @media (max-width: 480px) {
+    .ep-head { flex-wrap: wrap; }
+    .ep-badge { order: 3; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">10 épisodes · gratuit · automatisé</div>
+    <h1>Studio Alphabet &amp; Chiffres</h1>
+    <p>Génère tes 10 vidéos pour apprendre l'alphabet et les chiffres aux enfants, directement depuis ce fichier, sans clé API et sans carte bancaire.</p>
+  </header>
+
+  <div class="panel" id="howto">
+    <h2>Comment ça marche</h2>
+    <ol>
+      <li>Ouvre ce fichier dans ton <strong>vrai navigateur</strong> (Chrome ou Safari directement, pas un navigateur intégré à WhatsApp/Messages) — pas dans l'aperçu du chat, qui bloque le générateur.</li>
+      <li>Clique d'abord sur <strong>Se connecter</strong> ci-dessous (gratuit, email ou Google). Fais-le en premier, avant de générer quoi que ce soit.</li>
+      <li>Une fois connecté, clique sur <strong>Générer</strong> pour un épisode, ou <strong>Tout générer</strong> pour les 10 à la suite.</li>
+      <li>La vidéo apparaît avec un bouton <strong>Télécharger</strong>. Tu peux aussi modifier le texte du prompt avant de générer.</li>
+    </ol>
+    <p>Le modèle utilisé consomme les crédits gratuits de ton compte Puter — si une génération échoue, essaie un autre modèle dans le menu déroulant.</p>
+  </div>
+
+  <div class="panel" id="authPanel">
+    <h2>1. Connexion</h2>
+    <div class="toolbar">
+      <button class="primary" id="signInBtn">🔑 Se connecter (gratuit)</button>
+      <button class="ghost" id="signOutBtn" style="display:none;">Se déconnecter</button>
+      <button class="ghost" id="diagBtn">🔍 Diagnostic</button>
+    </div>
+    <div class="status-line" id="authStatus">Non connecté — clique sur "Se connecter" avant de générer une vidéo.</div>
+    <pre id="diagOutput" style="display:none; white-space:pre-wrap; background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:10px; font-size:0.78rem; margin-top:10px; color:var(--ink-soft);"></pre>
+  </div>
+
+  <div class="panel">
+    <h2>2. Réglages</h2>
+    <div class="toolbar">
+      <label for="modelSelect" style="font-size:0.85rem;font-weight:600;color:var(--ink-soft);">Modèle vidéo :</label>
+      <select id="modelSelect">
+        <option value="pixverse/pixverse-v5">PixVerse v5 (rapide, coloré)</option>
+        <option value="vidu/vidu-q1">Vidu Q1 (musique &amp; son intégrés)</option>
+        <option value="kwaivgi/kling-v2.1-standard">Kling 2.1 Standard (qualité cinéma)</option>
+        <option value="wan-ai/wan2.7-t2v">Wan 2.7 (alternative)</option>
+      </select>
+      <button class="primary" id="genAllBtn">▶ Tout générer</button>
+      <button class="secondary" id="stopAllBtn" disabled>■ Arrêter</button>
+    </div>
+    <div class="status-line" id="globalStatus"></div>
+  </div>
+
+  <div class="episodes" id="episodes"></div>
+
+  <footer>Fait avec Puter.js — chaque vidéo utilise tes propres crédits gratuits, aucune donnée n'est envoyée à Claude.</footer>
+</div>
+
+<script src="https://js.puter.com/v2/"></script>
+<script>
+const EPISODES = [
+  {
+    title: "A-E · Les voyelles chantantes",
+    sub: "Alphabet · épisode 1",
+    prompt: "3D cartoon style, bright pastel colors, a cute animated fox mascot bounces on colorful floating letters A, B, C, D, E, each letter glowing and singing its sound when touched, rainbow background, upbeat xylophone children's music, letters transform into matching objects (A=Apple, B=Ball), big expressive eyes, bouncy squash-and-stretch animation, cheerful narrator voice, high energy, preschool educational video, 60 seconds loop-friendly intro jingle"
+  },
+  {
+    title: "F-J · La ferme des lettres",
+    sub: "Alphabet · épisode 2",
+    prompt: "3D cartoon style, bright pastel colors, animated farm scene where letters F, G, H, I, J pop out of a barn door one by one, each letter paired with a dancing farm animal, cheerful banjo children's music, kids' sing-along chorus repeating each letter sound, bright sunny colors, big expressive eyes, bouncy animation, preschool educational video"
+  },
+  {
+    title: "K-O · Le zoo alphabétique",
+    sub: "Alphabet · épisode 3",
+    prompt: "3D cartoon style, bright pastel colors, jungle-themed scene with letters K, L, M, N, O swinging from vines like monkeys, each letter morphs into its animal (K=Koala, L=Lion), tropical percussion children's music, animated parrot narrator repeats each sound twice, big expressive eyes, bouncy squash-and-stretch animation, preschool educational video"
+  },
+  {
+    title: "P-T · La fête de l'espace",
+    sub: "Alphabet · épisode 4",
+    prompt: "3D cartoon style, bright pastel colors, space rocket ship carrying letters P, Q, R, S, T flying past planets, each letter lights up like a star and says its sound, synth pop children's music, floating astronaut mascot points to each letter, glittery stars background, big expressive eyes, bouncy animation, preschool educational video"
+  },
+  {
+    title: "U-Z · Le grand final sous-marin",
+    sub: "Alphabet · épisode 5",
+    prompt: "3D cartoon style, bright pastel colors, underwater ocean scene with letters U, V, W, X, Y, Z appearing as bubbles rising from a treasure chest, each bubble pops into a sea creature shape, marimba and ukulele children's music, mermaid mascot celebrates with confetti at the end, full alphabet recap song, big expressive eyes, bouncy animation, preschool educational video"
+  },
+  {
+    title: "1-5 · Compter avec les animaux",
+    sub: "Chiffres · épisode 6",
+    prompt: "3D cartoon style, bright pastel colors, animated meadow where numbers 1 to 5 appear as hopping bunnies carrying number flags, each number matches a group of glowing fireflies to count out loud, gentle piano and bell children's music, number shapes wiggle and dance, big expressive eyes, bouncy animation, preschool educational video"
+  },
+  {
+    title: "6-10 · Le train des nombres",
+    sub: "Chiffres · épisode 7",
+    prompt: "3D cartoon style, bright pastel colors, colorful cartoon train with wagons numbered 6 to 10 chugging through candy-colored hills, each wagon door opens to reveal that many candies to count, fun whistle sound effects, catchy counting children's song chorus, big expressive eyes, bouncy animation, preschool educational video"
+  },
+  {
+    title: "1-10 · Les ballons qui comptent",
+    sub: "Chiffres · épisode 8",
+    prompt: "3D cartoon style, bright pastel colors, numbers 1 through 10 shown as bouncing balloons of different shapes and colors, a playful puppy mascot pops balloons in order while counting aloud, drum and clap rhythm children's music, number songs with repetition for memorization, big expressive eyes, bouncy animation, preschool educational video"
+  },
+  {
+    title: "Lettres &amp; chiffres · le mini-jeu",
+    sub: "Révision · épisode 9",
+    prompt: "3D cartoon style, bright pastel colors, split-screen animated game show where a letter and a number race on a colorful track, cheerful host owl mascot asks what comes next, quiz-style with glowing correct answers, energetic game-show children's music sting, big expressive eyes, bouncy animation, preschool educational video"
+  },
+  {
+    title: "Grande révision finale",
+    sub: "A-Z + 1-10 · épisode 10",
+    prompt: "3D cartoon style, bright pastel colors, grand celebration scene, all 26 letters and numbers 1 to 10 dance together in a parade with balloons and confetti, full sing-along recap song combining alphabet and counting, fireworks finale, mascot characters from previous episodes appear together, triumphant children's music crescendo, big expressive eyes, bouncy animation, preschool educational video"
+  }
+];
+
+const episodesEl = document.getElementById("episodes");
+const modelSelect = document.getElementById("modelSelect");
+const genAllBtn = document.getElementById("genAllBtn");
+const stopAllBtn = document.getElementById("stopAllBtn");
+const globalStatus = document.getElementById("globalStatus");
+const signInBtn = document.getElementById("signInBtn");
+const signOutBtn = document.getElementById("signOutBtn");
+const authStatus = document.getElementById("authStatus");
+
+let stopRequested = false;
+
+function refreshAuthUI() {
+  let signedIn = false;
+  try { signedIn = puter.auth.isSignedIn(); } catch (e) { signedIn = false; }
+  if (signedIn) {
+    authStatus.textContent = "Connecté ✓ — tu peux générer tes vidéos.";
+    signInBtn.style.display = "none";
+    signOutBtn.style.display = "inline-block";
+  } else {
+    authStatus.textContent = "Non connecté — clique sur \"Se connecter\" avant de générer une vidéo.";
+    signInBtn.style.display = "inline-block";
+    signOutBtn.style.display = "none";
+  }
+  return signedIn;
+}
+
+// signIn() must run as the very first thing in the click handler, with
+// nothing async before it, or mobile browsers block the popup it opens.
+signInBtn.addEventListener("click", function () {
+  authStatus.textContent = "Connexion en cours… une fenêtre peut s'ouvrir ou un nouvel onglet peut s'afficher.";
+  puter.auth.signIn()
+    .then(() => { refreshAuthUI(); })
+    .catch((err) => {
+      authStatus.textContent = "Connexion annulée ou bloquée. Autorise les popups pour ce fichier dans ton navigateur, puis reclique sur \"Se connecter\". " +
+        "Si rien ne s'ouvre, essaie depuis Chrome ou Safari directement (pas un navigateur intégré à une autre appli), ou depuis un ordinateur.";
+      refreshAuthUI();
+    });
+});
+
+signOutBtn.addEventListener("click", function () {
+  try { puter.auth.signOut(); } catch (e) {}
+  refreshAuthUI();
+});
+
+refreshAuthUI();
+
+const diagBtn = document.getElementById("diagBtn");
+const diagOutput = document.getElementById("diagOutput");
+diagBtn.addEventListener("click", function () {
+  const lines = [];
+  lines.push("Puter chargé : " + (typeof window.puter !== "undefined" ? "OUI" : "NON — le script js.puter.com n'a pas pu se charger (réseau/filtrage)."));
+  if (typeof window.puter !== "undefined") {
+    lines.push("puter.auth présent : " + (typeof puter.auth !== "undefined" ? "OUI" : "NON"));
+    lines.push("puter.auth.signIn présent : " + (typeof puter.auth?.signIn === "function" ? "OUI" : "NON"));
+    try { lines.push("Déjà connecté : " + puter.auth.isSignedIn()); } catch (e) { lines.push("isSignedIn() a échoué : " + e.message); }
+  }
+  lines.push("Navigateur : " + navigator.userAgent);
+  lines.push("Cookies activés : " + navigator.cookieEnabled);
+  const testPopup = window.open("about:blank", "_blank", "width=100,height=100");
+  if (testPopup) {
+    lines.push("Test popup : une fenêtre/onglet s'est bien ouvert (tu peux la fermer).");
+    setTimeout(() => { try { testPopup.close(); } catch (e) {} }, 1500);
+  } else {
+    lines.push("Test popup : AUCUNE fenêtre ne s'est ouverte — ton navigateur bloque encore les popups pour ce fichier, même ouvert directement (pas via un clic sur un lien).");
+  }
+  diagOutput.style.display = "block";
+  diagOutput.textContent = lines.join("\n");
+});
+
+function setBadge(card, state, text) {
+  const badge = card.querySelector(".ep-badge");
+  badge.dataset.state = state;
+  badge.textContent = text;
+}
+
+function buildCard(ep, index) {
+  const card = document.createElement("div");
+  card.className = "ep-card";
+  card.innerHTML = `
+    <div class="ep-head">
+      <div class="ep-num">${index + 1}</div>
+      <div class="ep-title-wrap">
+        <p class="ep-title">${ep.title}</p>
+        <p class="ep-sub">${ep.sub}</p>
+      </div>
+      <div class="ep-badge" data-state="idle">À faire</div>
+    </div>
+    <textarea class="prompt" spellcheck="false">${ep.prompt}</textarea>
+    <div class="ep-actions">
+      <button class="primary gen-btn">🎬 Générer</button>
+      <button class="ghost copy-btn">Copier le prompt</button>
+    </div>
+    <div class="status-line status-text"></div>
+    <div class="result">
+      <video controls></video>
+      <div class="dl-row">
+        <a class="secondary dl-link" style="display:inline-block;padding:9px 16px;border-radius:999px;border:1.5px solid var(--border);text-decoration:none;color:var(--ink);font-weight:700;font-size:0.85rem;">⬇ Télécharger la vidéo</a>
+      </div>
+    </div>
+  `;
+
+  const genBtn = card.querySelector(".gen-btn");
+  const copyBtn = card.querySelector(".copy-btn");
+  const textarea = card.querySelector(".prompt");
+  const statusText = card.querySelector(".status-text");
+  const resultBox = card.querySelector(".result");
+  const videoEl = card.querySelector("video");
+  const dlLink = card.querySelector(".dl-link");
+
+  copyBtn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(textarea.value);
+      copyBtn.textContent = "Copié ✓";
+      setTimeout(() => (copyBtn.textContent = "Copier le prompt"), 1500);
+    } catch (e) {
+      textarea.select();
+      copyBtn.textContent = "Sélectionné — Ctrl/Cmd+C";
+      setTimeout(() => (copyBtn.textContent = "Copier le prompt"), 2000);
+    }
+  });
+
+  async function generate() {
+    let signedIn = false;
+    try { signedIn = puter.auth.isSignedIn(); } catch (e) {}
+    if (!signedIn) {
+      statusText.textContent = "Connecte-toi d'abord avec le bouton \"Se connecter\" en haut de la page.";
+      refreshAuthUI();
+      return false;
+    }
+    genBtn.disabled = true;
+    setBadge(card, "working", "Génération…");
+    statusText.textContent = "Génération en cours — cela peut prendre 1 à 3 minutes selon le modèle…";
+    const startTime = Date.now();
+    const timer = setInterval(() => {
+      const elapsed = ((Date.now() - startTime) / 1000).toFixed(0);
+      statusText.textContent = `Génération en cours… (${elapsed}s)`;
+    }, 1000);
+
+    try {
+      const model = modelSelect.value;
+      const video = await puter.ai.txt2vid(textarea.value, { model });
+      clearInterval(timer);
+      videoEl.src = video.src || (video.querySelector && video.querySelector("source")?.src) || "";
+      if (!videoEl.src && video instanceof HTMLVideoElement) {
+        videoEl.replaceWith(video);
+      }
+      dlLink.href = videoEl.src || "#";
+      dlLink.setAttribute("download", `episode-${index + 1}.mp4`);
+      resultBox.classList.add("show");
+      setBadge(card, "done", "Terminé ✓");
+      statusText.textContent = "Vidéo prête — clique sur Télécharger pour la sauvegarder.";
+      return true;
+    } catch (err) {
+      clearInterval(timer);
+      setBadge(card, "error", "Erreur");
+      statusText.textContent = "Échec : " + (err?.message || err?.error?.message || "essaie un autre modèle dans le menu déroulant.");
+      return false;
+    } finally {
+      genBtn.disabled = false;
+    }
+  }
+
+  genBtn.addEventListener("click", generate);
+  card._generate = generate;
+  episodesEl.appendChild(card);
+}
+
+EPISODES.forEach(buildCard);
+
+genAllBtn.addEventListener("click", async () => {
+  stopRequested = false;
+  genAllBtn.disabled = true;
+  stopAllBtn.disabled = false;
+  const cards = [...episodesEl.children];
+  for (let i = 0; i < cards.length; i++) {
+    if (stopRequested) break;
+    globalStatus.textContent = `Épisode ${i + 1} / ${cards.length}…`;
+    await cards[i]._generate();
+  }
+  globalStatus.textContent = stopRequested ? "Arrêté." : "Terminé — tous les épisodes ont été traités.";
+  genAllBtn.disabled = false;
+  stopAllBtn.disabled = true;
+});
+
+stopAllBtn.addEventListener("click", () => {
+  stopRequested = true;
+  globalStatus.textContent = "Arrêt demandé — la vidéo en cours finira, puis le lot s'arrêtera.";
+});
+</script>
+</body>
+</html>
